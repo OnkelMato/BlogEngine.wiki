@@ -1,27 +1,19 @@
 # Getting started
 
-Für eine produktives System kann der Blog wie folgt mit Docker gestartet werden.
+The easiest way to start a blog engine is through docker with `docker run`. The following command starts a simple read-only blog engine instance.
 
-`docker run -p 9999:8080 thomasley/onkelmatoblogengineweb`
+    docker run -p 9999:8080 thomasley/onkelmatoblogengineweb
 
-Beim Start wird ein leerer Blog angelegt und ausgewählt. Der Blog kann über [localhost:9999](http://localhost:9999) aufgerufen werden.
+But a simple read-only blog required either "import only" or "edit and export" settings. The following command start a blog engine  with import only settings. We need to make the `data` directory persistent and import a public certificate for validation of the export.
 
-Im nächsten Schritt fügen wir noch ein Zertifikat für den Import hinzu und machen ein Volume-Mapping um die Daten zu persistieren. Das öffentliche Zerfitikat wird in den persistenten Ordner kopiert.
+    docker run -v "C:\\Users\\Thomas Ley\\data-demo\\:/data" -e "ImportExport__JwtPublicCertificates__0=/data/demo.crt" -p 9999:8080 thomasley/onkelmatoblogengineweb
 
-`docker run -v "C:\\Users\\Thomas Ley\\data-demo\\:/data" -e "ImportExport__JwtPublicCertificates__0=/data/demo.crt" -p 9999:8080 thomasley/onkelmatoblogengineweb`
+During the first run, this creates the database and a new empty blog. Navigating to "Admin", the import of a JWT export can be started. Details for the concept can be found in the [Token Signing Concept](TokenSigningConcept.md).
 
+A sample password-free certificate pair can be found in the source code in the "certs" folder.
 
-# todo
+Creating a blog engine instance for editing and exporting requires different parameter to be defined. Be careful, some of these should never go into production/public.
 
+    docker run -v ${pwd}/data-demo-edit/:/data -e "Blog__AllowAdministration=true" -e "ImportExport__JwtPrivateCertificates__0=/data/demo.key" -p 9998:8080 thomasley/onkelmatoblogengineweb
 
-Um den Blog zu starten, gibt es grundsätzlich zwei Konfigurationen: Eine für einen produktiven Betrieb und eine für das Schreiben von Artikeln. Der Grund hierfür liegt in der Architekturentscheidung, statt einer Benutzerverwaltung die Posts über einen signierten Export zu importieren.
-
-## Integration (Schreiben von Artikeln)
-
-In der Integrationsumgebung sind zwei Dinge wichtig:
-
-* Das Schreiben und Bearbeiten von Artikeln und Bildern
-* Das Exportieren von einzelnen Artikeln oder dem ganzen Blog
-
-Für Letzteres werden auch Zertifikate notwendig, um den Export zu signieren.
-
+The edit and export container requires a private certificate and at least the certificate needs to be mapped in to the container. For simplicity we make the `data` folder persistent again.
