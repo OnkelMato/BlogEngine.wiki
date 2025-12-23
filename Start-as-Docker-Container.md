@@ -12,8 +12,8 @@ During the first run, this creates the database and a new empty blog. Navigating
 
 A sample password-free certificate pair can be found in the source code in the "certs" folder.
 
-Creating a blog engine instance for editing and exporting requires different parameter to be defined. Be careful, some of these should never go into production/public.
+Creating a blog engine instance for editing and exporting requires different parameters to be defined. Be careful, some of these should never go into production/public.
 
-    docker run -v ${pwd}/data-demo-edit/:/data -e "Blog__AllowAdministration=true" -e "ImportExport__JwtPrivateCertificates__0=/data/demo.key" -p 9998:8080 thomasley/onkelmatoblogengineweb
+    docker run -v ${pwd}/data-demo-edit/:/data -e "Blog__AllowAdministration=true" -e "ImportExport__JwtPrivateCertificates__0=/data/demo.key" -e "ImportExport__JwtPublicCertificates__0=/data/demo.crt" -p 9998:8080 thomasley/onkelmatoblogengineweb
 
-The edit and export container requires a private certificate and at least the certificate needs to be mapped in to the container. For simplicity we make the `data` folder persistent again.
+The edit and export container requires a certificate pair, or at least one certificate pair needs to be mapped into the container. For simplicity, we make the `data` folder persistent again.
