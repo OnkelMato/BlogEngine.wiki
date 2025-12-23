@@ -8,7 +8,7 @@ But a simple read-only blog required either "import only" or "edit and export" s
 
     docker run -v "C:\\Users\\Thomas Ley\\data-demo\\:/data" -e "ImportExport__JwtPublicCertificates__0=/data/demo.crt" -p 9999:8080 thomasley/onkelmatoblogengineweb
 
-During the first run, this creates the database and a new empty blog. Navigating to "Admin", the import of a JWT export can be started. Details for the concept can be found in the [Token Signing Concept](Import-Export-Concept.md).
+During the first run, this creates the database and a new empty blog. Navigating to "Admin", the import of a JWT export can be started. Details for the concept can be found in the [Token Signing Concept](Import-Export-Concept).
 
 A sample password-free certificate pair can be found in the source code in the "certs" folder.
 
